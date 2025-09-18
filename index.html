@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Poker Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Planning Poker Simulator</h1>
+        
+        <!-- Sección para agregar historias -->
+        <div class="section">
+            <h2>Manejar Historias</h2>
+            <input type="text" id="storyInput" placeholder="Enter story description">
+            <button onclick="addStory()">Agregar Historia</button>
+            <ul id="storyList"></ul>
+        </div>
+
+        <!-- Sección para agregar participantes -->
+        <div class="section">
+            <h2>Participantes</h2>
+            <input type="text" id="participantInput" placeholder="Enter participant name">
+            <button onclick="addParticipant()">Agregar Participante</button>
+            <ul id="participantList"></ul>
+        </div>
+
+        <!-- Sección para configurar timebox -->
+        <div class="section">
+            <h2>Tiempo Estimado</h2>
+            <input type="number" id="timeboxInput" placeholder="Timebox in minutes" value="5">
+            <button onclick="setTimebox()">Tiempo</button>
+            <p>Tiempo Actual: <span id="currentTimebox">5</span> minutos</p>
+        </div>
+
+        <!-- Sección para estimaciones -->
+        <div class="section">
+            <h2>Estimación de la Sesión</h2>
+            <select id="storySelect">
+                <option value="">Seleccionar una de las historias a estimar</option>
+            </select>
+            <button onclick="startEstimation()">Iniciar Estimacion</button>
+            <div id="votingArea" style="display: none;">
+                <h3>Votando for: <span id="currentStory"></span></h3>
+                <p>Tiempo Restante <span id="timer">300</span> segundps</p>
+                <div id="voteInputs"></div>
+                <button onclick="revealVotes()">Revelar Votos</button>
+            </div>
+            <div id="resultsArea" style="display: none;">
+                <h3>Results para: <span id="resultStory"></span></h3>
+                <ul id="voteResults"></ul>
+                <p>Voto más bajo: <span id="lowestVote"></span></p>
+                <p>Vote más alto: <span id="highestVote"></span></p>
+                <input type="text" id="consensusInput" placeholder="Enter consensus SP (or 'revote'/'split')">
+                <button onclick="submitConsensus()">Presentar consenso</button>
+            </div>
+        </div>
+
+        <!-- Sección para ver estimaciones finales -->
+        <div class="section">
+            <h2>Estimaciones Finales</h2>
+            <ul id="finalEstimates"></ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
